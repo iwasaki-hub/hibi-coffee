@@ -1,17 +1,17 @@
-import { Bean, BookOpen, Building2, Clock, Coffee, Mail, MapPin, Menu, NotebookPen, PenLine, X } from 'lucide-react'
+import { Clock, Coffee, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Header.css'
 
 const links = [
-  { href: '/#story', label: '私たちについて', icon: Bean },
-  { href: '/#menu', label: 'メニュー', icon: BookOpen },
-  { href: '/#visit', label: '営業時間・アクセス', icon: MapPin },
-  { href: '/blog', label: 'ブログ', icon: NotebookPen },
-  { href: '/company', label: '会社情報', icon: Building2 },
-  { href: '/contact', label: 'お問い合わせ', icon: Mail },
-  { href: '/lp-admin', label: 'ブログ投稿', icon: PenLine },
+  { href: '/#story', label: '私たちについて' },
+  { href: '/#menu', label: 'メニュー' },
+  { href: '/#visit', label: '営業時間・アクセス' },
+  { href: '/blog', label: 'ブログ' },
+  { href: '/company', label: '会社情報' },
+  { href: '/contact', label: 'お問い合わせ' },
+  { href: '/lp-admin', label: 'ブログ投稿' },
 ]
 
 export default function Header() {
@@ -47,9 +47,8 @@ export default function Header() {
         {open ? <X className="size-6" /> : <Menu className="size-6" />}
       </Button>
       <nav id="site-nav" aria-label="メイン" onClick={() => setOpen(false)}>
-        {links.map(({ href, label, icon: Icon }) => (
+        {links.map(({ href, label }) => (
           <a key={href} href={href}>
-            <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
             {label}
           </a>
         ))}

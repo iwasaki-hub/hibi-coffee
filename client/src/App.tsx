@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
+import Footer from './components/Footer'
 import Home from './pages/Home'
 import MenuDetail from './pages/MenuDetail'
 import { menuItems } from './menu'
@@ -105,14 +106,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <footer>
-        <a href="/">© Hibi Coffee</a>
-        <small>架空の店舗を紹介するデモサイトです。</small>
-        <a href="/blog">ブログ</a>
-        <a href="/company">会社情報</a>
-        <a href="/contact">お問い合わせ</a>
-        <a href="/help">ヘルプ</a>
-      </footer>
+      <Footer />
     </>
   )
 }

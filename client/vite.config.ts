@@ -6,5 +6,7 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: { host: true },
+  preview: { host: 'localhost' },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 })

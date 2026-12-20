@@ -10,20 +10,56 @@
 .brand { display: flex; align-items: center; gap: 10px; font: bold 29px Georgia, serif; letter-spacing: -.05em; justify-self: start }
 .visit-link { display: flex; align-items: center; gap: 9px; justify-self: end; font: italic 19px Georgia, serif }
 #site-nav { grid-area: 1 / 2; display: flex; gap: 24px; font-size: 14px }
-#site-nav a { display: flex; align-items: center; gap: 7px; padding: 12px 0; white-space: nowrap }
-#site-nav a:hover, .visit-link:hover { text-decoration: underline; text-underline-offset: 6px }
+#site-nav a { position: relative; isolation: isolate; display: flex; align-items: center; padding: 12px 0; white-space: nowrap }
+#site-nav a::before {
+  content: '';
+  position: absolute;
+  inset: 3px -7px;
+  z-index: -1;
+  border-radius: 9px;
+  background: linear-gradient(125deg, #ffffffed, #ffffff66 38%, #cda77942 72%, #ffffffaa);
+  box-shadow: inset 0 1px 1px white, inset 0 -1px 1px #865a3026, 0 3px 9px #5433141a;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  opacity: 0;
+}
+#site-nav a:is(:hover, :focus-visible, :active)::before { opacity: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  #site-nav a::before { transition: opacity 160ms ease }
+}
+.visit-link:hover { text-decoration: underline; text-underline-offset: 6px }
 .menu-toggle { display: none }
 @media (min-width: 1261px) and (max-width: 1530px) {
   .site-header { width: 94%; grid-template-columns: auto 1fr auto }
   #site-nav { justify-content: center; gap: 16px }
 }
 @media (max-width: 1260px) {
-  .site-header { grid-template-columns: 1fr auto; padding: 10px 0; gap: 0 }
+  .site-header { position: relative; z-index: 10; grid-template-columns: 1fr auto; padding: 10px 0; gap: 0 }
   .brand { font-size: 25px }
   .visit-link { display: none }
   .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px }
-  #site-nav { grid-area: 2 / 1 / auto / -1; flex-direction: column; gap: 0 }
-  #site-nav a { gap: 12px }
+  #site-nav {
+    position: absolute;
+    grid-area: auto;
+    top: 100%;
+    right: 0;
+    width: min(208px, 100%);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 0;
+    border-radius: 10px;
+    background: var(--color-background, #f9f6ee);
+    box-shadow:
+      inset 0 0 0 1px #79553942,
+      inset 0 2px 1px #ffffffd9,
+      0 3px 6px #3021171a,
+      0 14px 30px #30211730;
+  }
+  #site-nav a { min-height: 44px; padding: 8px 16px }
+  #site-nav a::before { inset: 2px 5px }
+  #site-nav a:focus-visible { outline-offset: -3px }
   .menu-toggle[aria-expanded=false] + #site-nav { display: none }
 }
 

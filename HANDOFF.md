@@ -2,13 +2,23 @@
 
 最終更新 2026-12-20（日本時間）
 
-架空のコーヒーショップのLP。直近の作業は全8品のメニュー詳細への写真追加。次回は [Codex用プロンプト](./NEXT_PROMPT.md) を使って再開できる。
+架空のコーヒーショップのLP。共通フッターを App.tsx から client/src/components/Footer.tsx に分離。既存のCSSとリンクを維持。client の lint・build 成功。375px・1280px でホームのフッターからブログへの遷移、リンク5件、横はみ出しなしを確認。
 
 **重要**　初回コミットは main ブランチに作成。作成時点ではリモート未登録。既存ファイルを上書きする前に内容を確認する。Git の差分だけでは現在の実装全体を把握できない。
 
+## 本番公開
+
+2026-12-20 に GitHub iwasaki-hub/hibi-coffee の main を Vercel の hibi-coffee に連携。client のみを [本番サイト](https://hibi-coffee-rho.vercel.app/) に自動デプロイする。client/vercel.json で React Router の直接アクセスに対応。Express は未公開。/lp-admin は公開状態の localStorage デモで認証なし。
+
+コミット d643416 で client の lint・build 成功。本番の /、/menu/hibi-blend、/blog、/lp-admin を幅375pxと1280pxで直接開き、HTTP 200・画面表示・横はみ出しなしを確認。投稿保存は未実施。
+
 ## 起動と確認
 
-リポジトリ直下で PowerShell を2つ開く。依存関係は導入済み。別環境で復元する場合は、先に各ディレクトリで npm ci を実行する。ルートに一括起動コマンドはない。
+開発時の Vite は全ネットワークインターフェースで待ち受ける。信頼できるネットワークで使用し、同じ Wi-Fi の端末からは起動ログの Network に表示される Wi-Fi 側の URL を開く。preview は localhost 限定。Express の公開範囲は変更なし。client の lint・build 成功。開発PCで Wi-Fi 側の URL を幅375px・1280pxで開き、ホームの8品を確認。別端末からの通信は未検証。
+
+リポジトリ直下で `npm run dev` を実行すると、concurrently が Vite と Express を一括起動する。ログは client と server で区別される。別環境ではルート、client、server の各ディレクトリで先に `npm ci` を実行する。
+
+一括起動で Vite の HTTP 200 と Express の status ok を確認。テスト端末では Ctrl+C の終了を確認できず、検証用プロセスを個別に停止した。片方が既に起動中の場合は以下の個別起動を使う。
 
 **ターミナル1 — Express**
 
@@ -32,10 +42,16 @@ npm run dev
 
 ## 実装マップ
 
+右寄せメニューに内側の細い枠線とハイライト、二重の外影を追加。375px・844pxで208×316pxを維持し、1280pxで通常ナビのまま。各幅でブログ遷移と横はみ出しなしを確認。client の lint・build 成功。
+
+Header.css の共通ナビにガラス風のハイライトを追加。375px・1280pxでホバーとTab操作、横はみ出しなしを確認。client の lint・build 成功。
+
+Header.css で幅1260px以下のナビをボタンの右端に揃え、ヘッダー直下に重ねて表示。375px・844pxでメニューが208×316pxに収まり、開閉時の本文移動なし、Escapeでの閉鎖、ブログへの遷移を確認。1280pxで通常ナビ表示を確認。client の lint・build 成功。
+
 | 場所 | 内容 |
 | --- | --- |
 | client/src/App.tsx、main.tsx | React Router、共通レイアウト、スクロール演出、ハッシュ位置の復元、HTTP疎通確認 |
-| client/src/components/Header.tsx、Header.css | アイコン付きナビ、モバイルメニュー、ブログ投稿へのリンク |
+| client/src/components/Header.tsx、Header.css | ナビ7項目を文字のみに変更。ロゴ・時計・開閉アイコンは維持。375px・1280pxで横はみ出しなし、ブログ遷移と client の lint・build を確認 |
 | client/src/pages/Home.tsx | / の写真、#news 新着3件、#story、#menu、#visit |
 | client/src/menu.ts、pages/MenuDetail.tsx | Coffee 4品、Bakery 4品。/menu/各slug に税込価格、商品説明、ペアリング、一覧への戻りリンク |
 | client/public/ | latte.png、shop.png、menu/各slug.jpg 8枚。生成画像。詳細写真は正方形 |
