@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #f9f6ee;
+  --color-foreground: #322419;
+  --color-primary: #322419;
+  --color-primary-foreground: white;
+  --color-secondary: #eee;
+  --color-secondary-foreground: #322419;
+  --color-accent: #eee;
+  --color-accent-foreground: #322419;
+  --color-muted: #eee;
+  --color-muted-foreground: #555;
+  --color-card: white;
+  --color-card-foreground: #322419;
+  --color-popover: white;
+  --color-popover-foreground: #322419;
+  --color-input: #ccc;
+  --color-border: #ddd;
+  --color-ring: #555;
+  --color-destructive: #991b1b;
+}
+
+@layer base {
+  * { @apply border-border; }
+  button:enabled { cursor: pointer }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+}
+body {
+  margin: 0;
+  background: #f9f6ee;
+  color: #322419;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+#root {
+  width: 100%;
+  margin-inline: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+::selection { color: white; background: #322419 }
+
