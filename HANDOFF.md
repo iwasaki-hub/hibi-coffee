@@ -42,6 +42,8 @@ npm run dev
 
 ## 実装マップ
 
+client/public/sample.svg を削除し、client/index.html で白地にブラウンのカップを描いた /favicon.svg を指定。client の lint・build 成功。ブラウザで16px表示時の背景とカップの色を確認。
+
 右寄せメニューに内側の細い枠線とハイライト、二重の外影を追加。375px・844pxで208×316pxを維持し、1280pxで通常ナビのまま。各幅でブログ遷移と横はみ出しなしを確認。client の lint・build 成功。
 
 Header.css の共通ナビにガラス風のハイライトを追加。375px・1280pxでホバーとTab操作、横はみ出しなしを確認。client の lint・build 成功。
