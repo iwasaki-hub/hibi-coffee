@@ -3,6 +3,7 @@ import { posts } from '../posts'
 import { Button } from '@/components/ui/button'
 import { Story } from './About'
 import ShopGuide from '../components/ShopGuide'
+import FallingBrand from '../components/FallingBrand'
 
 import { menu } from '../menu'
 
@@ -13,7 +14,7 @@ export default function Home() {
       <section className="hero">
         <img src="/latte.png" alt="木のテーブルに置いたカフェラテとクロワッサン" fetchPriority="high" />
         <div>
-          <span className="eyebrow">Kiyosumi-Shirakawa, Tokyo</span>
+          <FallingBrand />
           <h1>Coffee for<br /><em>every day.</em></h1>
           <p>日々に寄り添う、自家焙煎の一杯。</p>
           <Button asChild className="rounded-full">

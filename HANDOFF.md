@@ -2,6 +2,8 @@
 
 最終更新 2026-12-21（日本時間）
 
+client に matter-js と開発用の @types/matter-js を追加。ホームの FallingBrand.tsx で線画の豆を一粒だけ落とし、斜体の「hibi coffee」と細いラインを順に表示。375px・1280pxで表示と動作、320pxで動きを減らす設定時の静止表示、各幅でメニュー遷移を確認。client の lint・build 成功。
+
 公開フッターに simple-icons の Instagram・X・Facebook・LINE を追加。店舗URL未指定のため client/src/components/Footer.tsx の socialLinks は各サービスのトップページを仮設定。375px・1280pxでアイコン描画、リンク先設定、Tab移動、横はみ出しなしを確認。client の lint・build 成功。
 
 ホームのお知らせと Our story の間に ShopGuide.tsx と ShopGuide.css を追加。既存写真の6枚のカードから店舗情報、Coffee、Bakery、ブログ、ヘルプ、お問い合わせへ移動できる。375px・768px・1280pxで1列・2列・3列の表示、写真読み込み、横はみ出しなしを確認。6リンクと client の lint・build を確認済み。

@@ -103,8 +103,29 @@ main:has(> h1) { padding: 12% 8% }
 #menu h3 { display: flex; align-items: center; gap: 12px }
 #menu h3 svg { stroke-width: 1.5; width: 28px; height: 28px }
 .hero { overflow: clip }
-.hero .eyebrow { display: inline-block }
-
+.hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #ffe0ac;
+  font: italic clamp(20px, 1.7vw, 26px)/1.2 Georgia, serif;
+  letter-spacing: .045em;
+}
+.hero-brand span { color: #fff9eb }
+.hero-brand::after {
+  content: "";
+  width: clamp(44px, 5vw, 80px);
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+@keyframes draw-line {
+  from { transform: scaleX(0) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-brand span { animation: rise-in .65s ease-out .22s backwards }
+  .hero-brand::after { animation: draw-line .6s ease-out .45s backwards }
+}
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(18px) }
   to { opacity: 1; transform: translateY(0) }
@@ -115,7 +136,7 @@ main:has(> h1) { padding: 12% 8% }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero img { animation: settle 2.8s ease-out }
-  .hero > div > *, .reveal {
+  .hero > div > :not(.hero-brand), .reveal {
     animation: rise-in .7s cubic-bezier(.22,.68,.25,1) backwards;
   }
   .hero h1 { animation-delay: .09s }
