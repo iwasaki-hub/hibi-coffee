@@ -2,6 +2,8 @@
 
 最終更新 2026-12-21（日本時間）
 
+公開ヘッダーを画面上部に固定。ページスクロールでハンバーガーメニューを閉じ、メニュー内のスクロールでは維持する。375px・844pxで閉じる動作と再展開、1280pxを含む各幅でヘッダー固定とメニュー見出しへの移動を確認。client の lint・build 成功。
+
 client に matter-js と開発用の @types/matter-js を追加。ホームの FallingBrand.tsx で線画の豆を一粒だけ落とし、斜体の「hibi coffee」と細いラインを順に表示。375px・1280pxで表示と動作、320pxで動きを減らす設定時の静止表示、各幅でメニュー遷移を確認。client の lint・build 成功。
 
 公開フッターに simple-icons の Instagram・X・Facebook・LINE を追加。店舗URL未指定のため client/src/components/Footer.tsx の socialLinks は各サービスのトップページを仮設定。375px・1280pxでアイコン描画、リンク先設定、Tab移動、横はみ出しなしを確認。client の lint・build 成功。

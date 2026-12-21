@@ -1,6 +1,6 @@
 import { Clock, Coffee, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useUser } from '../context/UserContext'
 import './Header.css'
@@ -18,6 +18,13 @@ export default function Header() {
   const { isAdmin } = useUser()
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const closeMenu = () => setOpen(false)
+    window.addEventListener('scroll', closeMenu, { passive: true })
+    return () => window.removeEventListener('scroll', closeMenu)
+  }, [open])
 
   return (
     <header className="site-header" onKeyDown={event => {

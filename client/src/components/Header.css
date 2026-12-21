@@ -1,10 +1,14 @@
+html:has(.site-header) { scroll-padding-top: 81px }
 .site-header {
-  width: 88%;
-  margin: auto;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-background, #f9f6ee);
+  box-shadow: 0 1px 0 #34241914;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 18px 0;
+  padding: 18px 6%;
   gap: 12px;
 }
 .brand { display: flex; align-items: center; gap: 10px; font: bold 29px Georgia, serif; letter-spacing: -.05em; justify-self: start }
@@ -38,11 +42,12 @@
 }
 #site-nav .admin-link::before { inset: 0 }
 @media (min-width: 1261px) and (max-width: 1530px) {
-  .site-header { width: 94%; grid-template-columns: auto 1fr auto }
+  .site-header { padding-inline: 3%; grid-template-columns: auto 1fr auto }
   #site-nav { justify-content: center; gap: 16px }
 }
 @media (max-width: 1260px) {
-  .site-header { position: relative; z-index: 10; grid-template-columns: 1fr auto; padding: 10px 0; gap: 0 }
+  html:has(.site-header) { scroll-padding-top: 64px }
+  .site-header { grid-template-columns: 1fr auto; padding-block: 10px; gap: 0 }
   .brand { font-size: 25px }
   .visit-link { display: none }
   .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px }
@@ -50,8 +55,8 @@
     position: absolute;
     grid-area: auto;
     top: 100%;
-    right: 0;
-    width: min(208px, 100%);
+    right: 6%;
+    width: min(208px, 88%);
     max-height: calc(100dvh - 64px);
     overflow-y: auto;
     flex-direction: column;
