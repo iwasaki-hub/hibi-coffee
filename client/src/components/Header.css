@@ -29,6 +29,14 @@
 }
 .visit-link:hover { text-decoration: underline; text-underline-offset: 6px }
 .menu-toggle { display: none }
+#site-nav .admin-link {
+  justify-content: center;
+  padding: 0 16px;
+  min-height: 44px;
+  border: 1px solid #79553966;
+  border-radius: 8px;
+}
+#site-nav .admin-link::before { inset: 0 }
 @media (min-width: 1261px) and (max-width: 1530px) {
   .site-header { width: 94%; grid-template-columns: auto 1fr auto }
   #site-nav { justify-content: center; gap: 16px }
@@ -59,6 +67,7 @@
   }
   #site-nav a { min-height: 44px; padding: 8px 16px }
   #site-nav a::before { inset: 2px 5px }
+  #site-nav .admin-link { margin: 4px 8px }
   #site-nav a:focus-visible { outline-offset: -3px }
   .menu-toggle[aria-expanded=false] + #site-nav { display: none }
 }

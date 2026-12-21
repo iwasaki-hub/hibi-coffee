@@ -1,0 +1,44 @@
+.admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 5%;
+  border-bottom: 1px solid #32241924;
+  font-size: 14px;
+}
+.admin-user { margin: 12px 5% 0; text-align: right; font-size: 14px }
+.admin-bar a, .admin-action, .admin-exit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.admin-bar a:first-child { font: bold 22px Georgia, serif }
+.admin-bar a:hover, .admin-exit:hover { text-decoration: underline }
+.admin-panel {
+  width: min(90%, 460px);
+  margin: clamp(32px, 9vh, 100px) auto;
+  padding: clamp(20px, 5vw, 40px);
+  background: #fffdf8;
+  border: 1px solid #32241920;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px #3224190a;
+  font-size: 14px;
+}
+.admin-panel h1 { font: 600 clamp(23px, 5vw, 30px) "Yu Mincho", serif; letter-spacing: .02em }
+.admin-panel p { margin: 16px 0 24px; line-height: 1.8 }
+.admin-panel fieldset { display: grid; gap: 16px; margin-bottom: 16px }
+.admin-panel input, .admin-panel fieldset button {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border: 1px solid #32241930;
+  background: #f4f1eb;
+  border-radius: 8px;
+  margin-top: 6px;
+  color: #76695f;
+}
+.admin-action, .admin-exit { width: 100% }
+.admin-action { background: #322419; color: white; padding: 14px 18px; border-radius: 8px; justify-content: space-between }
+.admin-action:hover { background: #593e2a }
+.admin-exit { justify-content: center; margin-top: 12px }

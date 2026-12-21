@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { ArrowUpRight, Eye, PenLine, Plus, Save } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { posts, savePost, type Post } from '../posts'
-import './BlogAdmin.css'
+import { posts, savePost, type Post } from '../../posts'
+import './BlogEditor.css'
 
 function newPost(): Post {
   return {
@@ -11,7 +11,7 @@ function newPost(): Post {
   }
 }
 
-export default function BlogAdmin() {
+export default function BlogEditor() {
   const [draft, setDraft] = useState(newPost)
   const [preview, setPreview] = useState(false)
   const [dirty, setDirty] = useState(false)

@@ -1,6 +1,14 @@
 # Hibi Coffee 開発引き継ぎ
 
-最終更新 2026-12-20（日本時間）
+最終更新 2026-12-21（日本時間）
+
+ダッシュボードの「ログアウト」は useUser().logout() で現在のタブのデモIDと Context のユーザーを消去し、/lp-admin に戻る。履歴キャッシュ復元時も状態を同期。375px・1280pxでログアウト後の戻る操作、再読み込み、ダッシュボード直アクセス、公開ヘッダーの管理リンク非表示を確認。client の lint・build 成功。
+
+main.tsx の UserProvider で公開サイトと管理画面のユーザー情報を共有。useUser() の isAdmin（role が admin）の場合だけヘッダーに「管理画面」を表示。管理画面は専用レイアウトと noindex を使用。ログイン欄は無効で、sessionStorage の hibi.admin.demo.v1 にデモIDだけを保持。実際の認証・サーバー側の権限確認は未実装。
+
+375px・1280pxでデモ前後のボタン非表示、デモ中の再読み込み後の表示、/lp-admin 経由のダッシュボード遷移を確認。client の lint・build 成功。
+
+client の lint・build 成功。隔離ブラウザで375px・1280pxのデモ開始、編集画面の再読み込みと名前表示、終了時のデモID削除、直アクセス時の転送、記事ストレージに変更がないことを確認。
 
 架空のコーヒーショップのLP。共通フッターを App.tsx から client/src/components/Footer.tsx に分離。既存のCSSとリンクを維持。client の lint・build 成功。375px・1280px でホームのフッターからブログへの遷移、リンク5件、横はみ出しなしを確認。
 
@@ -34,7 +42,7 @@ cd client
 npm run dev
 ~~~
 
-- [ホーム](http://localhost:5173/) と [投稿画面](http://localhost:5173/lp-admin) を確認。既に起動中なら再利用する。Vite が別ポートを選ぶと CORS の許可元と一致しない場合がある。
+- [ホーム](http://localhost:5173/) と [管理画面入口](http://localhost:5173/lp-admin) を確認。既に起動中なら再利用する。Vite が別ポートを選ぶと CORS の許可元と一致しない場合がある。
 - [Express](http://127.0.0.1:3000/) の GET / は {"status":"ok"} を返す。DB未接続でも応答する。/status もこのHTTP疎通だけを表示する。
 - DBはルートから npm --prefix server run db:check で別途確認。前回は MongoDB Atlas の Web Projects / WebCluster への ping 成功。サーバー起動時にも接続結果が表示される。ログ共有時はDB名とユーザー名を伏せる。
 - server/.env は設定済み。既存ファイルを .env.example で上書きしない。設定項目は PORT、CLIENT_ORIGINS、MONGODB_URI、MONGODB_DB、MONGODB_DB_USERNAME、MONGODB_DB_USER_PASSWORD。実値は資料や Git に残さない。client の VITE_ 変数はブラウザに公開される。
@@ -53,12 +61,12 @@ Header.css で幅1260px以下のナビをボタンの右端に揃え、ヘッダ
 | 場所 | 内容 |
 | --- | --- |
 | client/src/App.tsx、main.tsx | React Router、共通レイアウト、スクロール演出、ハッシュ位置の復元、HTTP疎通確認 |
-| client/src/components/Header.tsx、Header.css | ナビ7項目を文字のみに変更。ロゴ・時計・開閉アイコンは維持。375px・1280pxで横はみ出しなし、ブログ遷移と client の lint・build を確認 |
+| client/src/components/Header.tsx、Header.css | 公開ナビ6項目。ロゴ・時計・開閉アイコンは維持 |
 | client/src/pages/Home.tsx | / の写真、#news 新着3件、#story、#menu、#visit |
 | client/src/menu.ts、pages/MenuDetail.tsx | Coffee 4品、Bakery 4品。/menu/各slug に税込価格、商品説明、ペアリング、一覧への戻りリンク |
 | client/public/ | latte.png、shop.png、menu/各slug.jpg 8枚。生成画像。詳細写真は正方形 |
 | client/src/posts.ts、pages/Blog.tsx | /blog 一覧と /blog/各slug の詳細。サンプル2件。記事ごとのルートは App.tsx で生成 |
-| client/src/pages/BlogAdmin.tsx | /lp-admin で新規作成、編集、カテゴリ、写真2択、プレビュー、保存 |
+| client/src/pages/admin/ | AdminLayout、Login（/lp-admin）、Dashboard（/lp-admin/dashboard）、BlogEditor（/lp-admin/blog） |
 | client/src/pages/Contact.tsx | /contact は標準で文面コピー。VITE_CONTACT_EMAIL 設定時はメールアプリ起動。サーバー送信・保存なし |
 | その他 | /about、/company、/help、404。/status は直打ち用で公開ナビから削除済み |
 | server/server.js、server/config/db.js | Express 5、CORS、Morgan、dotenv、Mongoose。DB接続ログと ping。業務API・モデル・認証は未実装 |

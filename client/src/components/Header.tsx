@@ -2,6 +2,7 @@ import { Clock, Coffee, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useUser } from '../context/UserContext'
 import './Header.css'
 
 const links = [
@@ -11,10 +12,10 @@ const links = [
   { href: '/blog', label: 'ブログ' },
   { href: '/company', label: '会社情報' },
   { href: '/contact', label: 'お問い合わせ' },
-  { href: '/lp-admin', label: 'ブログ投稿' },
 ]
 
 export default function Header() {
+  const { isAdmin } = useUser()
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
 
@@ -52,6 +53,7 @@ export default function Header() {
             {label}
           </a>
         ))}
+        {isAdmin && <Link to="/lp-admin" className="admin-link">管理画面</Link>}
       </nav>
     </header>
   )

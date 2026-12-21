@@ -13,10 +13,26 @@ import Company from './pages/Company'
 import Contact from './pages/Contact'
 import { posts } from './posts'
 import Blog, { Article } from './pages/Blog'
-import BlogAdmin from './pages/BlogAdmin'
+import AdminLayout from './pages/admin/AdminLayout'
+import Login from './pages/admin/Login'
+import Dashboard from './pages/admin/Dashboard'
+import BlogEditor from './pages/admin/BlogEditor'
 import './App.css'
 
 function App() {
+  return (
+    <Routes>
+      <Route path="/lp-admin" element={<AdminLayout />}>
+        <Route index element={<Login />} />
+        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="blog" element={<BlogEditor />} />
+      </Route>
+      <Route path="*" element={<PublicSite />} />
+    </Routes>
+  )
+}
+
+function PublicSite() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
@@ -95,7 +111,6 @@ function App() {
           ))}
           <Route path="/company" element={<Company />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/lp-admin" element={<BlogAdmin />} />
           <Route path="/blog" element={<Blog />} />
           {posts.map(post => (
             <Route key={post.slug} path={'/blog/' + post.slug} element={<Article post={post} />} />
