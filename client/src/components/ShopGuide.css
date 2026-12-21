@@ -1,0 +1,45 @@
+.shop-guide { background: #efe9e4 }
+.shop-guide .wrap { padding-block: clamp(44px, 5vw, 76px) }
+.shop-guide h2 {
+  margin-bottom: clamp(24px, 3vw, 44px);
+  font-family: inherit;
+  font-size: clamp(21px, 2.3vw, 34px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+.shop-guide ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 30px);
+}
+.shop-guide a {
+  display: block;
+  background: white;
+  box-shadow: 0 8px 12px #38261926;
+}
+.shop-guide img { width: 100%; aspect-ratio: 5 / 2; object-fit: cover }
+.shop-guide span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  min-height: clamp(56px, 5vw, 72px);
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 700;
+}
+.shop-guide svg { color: #cc521e; stroke-width: 2.5 }
+.shop-guide a:is(:hover, :focus-visible) { box-shadow: 0 10px 20px #38261938; color: #99451e }
+#coffee, #bakery { scroll-margin-top: 24px }
+@media (prefers-reduced-motion: no-preference) {
+  .shop-guide a { transition: box-shadow .2s, color .2s }
+  .shop-guide svg { transition: transform .2s }
+  .shop-guide a:is(:hover, :focus-visible) svg { transform: translateX(4px) }
+}
+@media (max-width: 900px) {
+  .shop-guide ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 580px) {
+  .shop-guide ul { grid-template-columns: 1fr }
+}

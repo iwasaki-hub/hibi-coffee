@@ -2,6 +2,10 @@
 
 最終更新 2026-12-21（日本時間）
 
+公開フッターに simple-icons の Instagram・X・Facebook・LINE を追加。店舗URL未指定のため client/src/components/Footer.tsx の socialLinks は各サービスのトップページを仮設定。375px・1280pxでアイコン描画、リンク先設定、Tab移動、横はみ出しなしを確認。client の lint・build 成功。
+
+ホームのお知らせと Our story の間に ShopGuide.tsx と ShopGuide.css を追加。既存写真の6枚のカードから店舗情報、Coffee、Bakery、ブログ、ヘルプ、お問い合わせへ移動できる。375px・768px・1280pxで1列・2列・3列の表示、写真読み込み、横はみ出しなしを確認。6リンクと client の lint・build を確認済み。
+
 ダッシュボードの「ログアウト」は useUser().logout() で現在のタブのデモIDと Context のユーザーを消去し、/lp-admin に戻る。履歴キャッシュ復元時も状態を同期。375px・1280pxでログアウト後の戻る操作、再読み込み、ダッシュボード直アクセス、公開ヘッダーの管理リンク非表示を確認。client の lint・build 成功。
 
 main.tsx の UserProvider で公開サイトと管理画面のユーザー情報を共有。useUser() の isAdmin（role が admin）の場合だけヘッダーに「管理画面」を表示。管理画面は専用レイアウトと noindex を使用。ログイン欄は無効で、sessionStorage の hibi.admin.demo.v1 にデモIDだけを保持。実際の認証・サーバー側の権限確認は未実装。

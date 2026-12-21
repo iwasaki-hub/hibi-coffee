@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Clock, Coffee, Croissant, MapPin }
 import { posts } from '../posts'
 import { Button } from '@/components/ui/button'
 import { Story } from './About'
+import ShopGuide from '../components/ShopGuide'
 
 import { menu } from '../menu'
 
@@ -36,12 +37,13 @@ export default function Home() {
         </ul>
         <a className="news-all" href="/blog">ブログ一覧を見る <ArrowRight size={17} aria-hidden="true" /></a>
       </section>
+      <ShopGuide />
       <Story />
       <section id="menu" className="wrap">
         <h2>Menu</h2>
         <div className="lists">
           {menu.map(({ category, items }) => (
-            <div key={category}>
+            <div key={category} id={category.toLowerCase()}>
               <h3>
                 {category === 'Coffee' ? <Coffee aria-hidden="true" /> : <Croissant aria-hidden="true" />}
                 {category}
