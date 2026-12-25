@@ -1,6 +1,8 @@
 # Hibi Coffee 開発引き継ぎ
 
-最終更新 2026-12-21（日本時間）
+最終更新 2026-12-22（日本時間）
+
+Express に [EJS の稼働状況画面](http://127.0.0.1:3000/dashboard) を追加。server/views/dashboard.ejs と server/public/dashboard.css を使用。手動更新時に Mongoose の readyState を参照し、DB の ping や読み書きは行わない。GET / は従来どおり JSON。server/server.js の構文、5状態のテンプレート描画、375px・1280pxで更新時刻の変化、横はみ出しなし、JSON リンクを確認。動作確認時は MongoDB 接続済み。
 
 公開ヘッダーを画面上部に固定。ページスクロールでハンバーガーメニューを閉じ、メニュー内のスクロールでは維持する。375px・844pxで閉じる動作と再展開、1280pxを含む各幅でヘッダー固定とメニュー見出しへの移動を確認。client の lint・build 成功。
 

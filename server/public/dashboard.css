@@ -1,0 +1,60 @@
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  width: min(90%, 880px);
+  background: #f9f6ee;
+  color: #342419;
+  font: 15px/1.65 "Yu Gothic", sans-serif;
+}
+header, section, .toolbar, dl div, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header { padding: 26px 0; justify-content: flex-start }
+strong { font: bold 28px Georgia, serif; letter-spacing: -.05em }
+header span {
+  border-left: 1px solid #bbaa96;
+  padding-left: 14px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+}
+section {
+  background: linear-gradient(110deg, #302016, #523320);
+  color: #fff9eb;
+  border-radius: 18px;
+  padding: clamp(24px, 5vw, 52px);
+}
+section svg { width: 22%; color: #edc692 }
+h1 { margin: 0; font: 400 clamp(36px, 7vw, 74px)/1.1 Georgia, serif; letter-spacing: -.045em }
+p { margin: 16px 0 0; font-size: 14px }
+.toolbar { margin: 40px 0 16px }
+h2 { font-size: 19px; margin: 0 }
+button, dd { display: flex; align-items: center; gap: 8px; border-radius: 30px; font-weight: 600 }
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #342419;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover { background: #342419; color: white }
+:focus-visible { outline: 3px solid #925028; outline-offset: 4px }
+dl { background: #fffdf9; border: 1px solid #dfd6c9; border-radius: 14px; margin: 0 }
+dl div { padding: 22px clamp(16px, 4vw, 32px) }
+dl div + div { border-top: 1px solid #e8e0d6 }
+dt { font: bold 21px Georgia, serif }
+small { display: block; font: 13px/1.6 sans-serif; color: #715d50; margin-top: 4px }
+dd { margin: 0; color: #22593e; background: #e4f1e8; padding: 5px 13px; font-size: 13px; white-space: nowrap }
+dd::before { content: ""; width: 7px; height: 7px; background: currentColor; border-radius: 50% }
+.pending { color: #844510; background: #faebcf }
+footer { flex-wrap: wrap; margin: 20px 0 40px; font-size: 13px; color: #705d4e }
+a { color: #54301a; text-underline-offset: 4px; padding: 10px 0 }
+@media (max-width: 580px) {
+  section svg { display: none }
+  .toolbar { margin-top: 26px }
+  footer { gap: 0 }
+}

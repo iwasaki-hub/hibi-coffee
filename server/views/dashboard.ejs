@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>サーバー状況 | Hibi Coffee</title>
+    <link rel="stylesheet" href="/assets/dashboard.css">
+  </head>
+  <body>
+    <header>
+      <strong>Hibi Coffee</strong>
+      <span>Server</span>
+    </header>
+    <main>
+      <section aria-labelledby="overview">
+        <div>
+          <h1 id="overview">Server status</h1>
+          <p><%= connected ? 'サーバーとデータベースは接続済みです。' : 'サーバーは稼働中です。データベースは' + databaseStatus + 'です。' %></p>
+        </div>
+        <svg viewBox="0 0 180 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M57 39C46 26 70 21 59 8M81 35C70 22 94 17 83 4M105 39C94 26 118 21 107 8"/>
+          <ellipse cx="82" cy="59" rx="54" ry="10"/>
+          <path d="M28 59Q30 114 70 119H94Q134 114 136 59M136 64C179 51 166 99 123 99M37 107C-24 121 52 141 129 129Q193 117 128 107"/>
+          <path d="M43 80Q48 97 63 104" stroke-width="4"/>
+        </svg>
+      </section>
+      <div class="toolbar">
+        <h2>接続状況</h2>
+        <form action="/dashboard" method="get">
+          <button type="submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 4v6h-6M21 10a9 9 0 1 0-1 7"/>
+            </svg>
+            更新する
+          </button>
+        </form>
+      </div>
+      <dl>
+        <div>
+          <dt>Express <small>HTTP サーバー</small></dt>
+          <dd>稼働中</dd>
+        </div>
+        <div>
+          <dt>MongoDB <small>Mongoose の接続状態</small></dt>
+          <dd class="<%= connected ? '' : 'pending' %>"><%= databaseStatus %></dd>
+        </div>
+      </dl>
+      <footer>
+        <span>最終確認　<time datetime="<%= checkedAt.toISOString() %>"><%= checkedAt.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></time> JST</span>
+        <a href="/">HTTP 応答を見る（JSON） <span aria-hidden="true">↗</span></a>
+      </footer>
+    </main>
+  </body>
+</html>
